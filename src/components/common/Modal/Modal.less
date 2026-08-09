@@ -36,15 +36,18 @@
 	overflow-y: auto;
 
 	.control {
+		// A 1px border sits in every state (see the colour rules below); it keeps
+		// the box the same size whether or not there's a background, so hovering
+		// and selecting don't shift the layout.
+		border: 1px solid transparent;
 		flex-shrink: 0;
 		font-size: 16px;
 		text-align: left;
-		transition: filter 0.15s ease;
+		transition:
+			background-color 0.15s ease,
+			border-color 0.15s ease,
+			color 0.15s ease;
 		width: 100%;
-
-		&:hover {
-			filter: brightness(1.15);
-		}
 	}
 }
 
@@ -68,4 +71,43 @@ body.dark-mode .modal-panel {
 body.light-mode .modal-panel {
 	background: @WHITE;
 	color: @BLACK;
+}
+
+// Options are transparent (text only) until hovered or active, when they take on
+// a filled pill; the border matches that fill so the size never changes.
+body.dark-mode .modal-options .control {
+	background: transparent;
+	// Resting state: a mid-grey outline - softer than matching the text exactly.
+	border-color: @gray-3;
+	color: @WHITE;
+
+	&:hover {
+		background: @gray-3;
+		border-color: @gray-3;
+		color: @BLACK;
+	}
+
+	&.active {
+		background: @gray-2;
+		border-color: @gray-2;
+		color: @BLACK;
+	}
+}
+
+body.light-mode .modal-options .control {
+	background: transparent;
+	border-color: @gray-3;
+	color: @BLACK;
+
+	&:hover {
+		background: @gray-3;
+		border-color: @gray-3;
+		color: @WHITE;
+	}
+
+	&.active {
+		background: @gray-4;
+		border-color: @gray-4;
+		color: @WHITE;
+	}
 }
