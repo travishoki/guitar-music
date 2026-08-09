@@ -25,10 +25,7 @@ const SongRow = ({
 			/>
 		)}
 
-		<Link
-			style={{ ...songLinkStyle, paddingLeft: isGuitarMode ? 25 : 10 }}
-			to={'/song/' + fixUrlTitle(song.title)}
-		>
+		<Link style={songLinkStyle} to={'/song/' + fixUrlTitle(song.title)}>
 			<SongHeading song={song} />
 
 			{isGuitarMode && (
@@ -58,8 +55,6 @@ type SongRowTypes = {
 
 const rowStyle: React.CSSProperties = {
 	display: 'flex',
-	// Anchor for the absolutely-positioned DifficultyBar down the left edge.
-	position: 'relative',
 };
 
 // Fills the row between the difficulty bar and the tab link; its own padding
@@ -73,9 +68,7 @@ const songLinkStyle: React.CSSProperties = {
 	gap: 5,
 	justifyContent: 'center',
 	minWidth: 0,
-	paddingBottom: 10,
-	paddingRight: 10,
-	paddingTop: 10,
+	padding: 10,
 	textDecoration: 'none',
 };
 
