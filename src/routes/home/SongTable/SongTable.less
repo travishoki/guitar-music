@@ -1,17 +1,8 @@
 .scroll-header {
 	position: sticky;
-	// Sits below the header + open nav; body.nav-collapsed drops it to just
-	// below the header. --nav-height holds steady while the menu toggles (it only
-	// changes when the nav's rows reflow), so this transition is not suppressed.
+	// Sits just below the header + nav (see --nav-height, published by TopNav).
 	top: calc(var(--header-height) + var(--nav-height));
-	transition: top 0.2s ease;
 	z-index: 1;
-}
-
-body.nav-collapsed {
-	.scroll-header {
-		top: var(--header-height);
-	}
 }
 
 body.dark-mode {

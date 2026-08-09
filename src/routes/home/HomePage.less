@@ -1,28 +1,11 @@
-// The song-list controls, laid out inline and wrapped to as many rows as fit in
-// the band between the logo (fixed, far left) and the collapse button (top
-// right). The nav is a sticky, collapsible strip; collapsing animates the grid
-// row from its content height down to zero. Its rendered height is published as
-// --nav-height (see TopNav) so the scroll headers can sit just beneath it.
+// The song-list controls, a single row in the band between the logo (fixed, far
+// left) and the content's right edge. The nav is always shown; it sticks below
+// the header, and its rendered height is published as --nav-height (see TopNav)
+// so the scroll headers can sit just beneath it.
 .top-nav {
-	display: grid;
-	grid-template-rows: 1fr;
 	position: sticky;
 	top: var(--header-height);
-	transition: grid-template-rows 0.2s ease;
 	z-index: 2;
-}
-
-body.nav-collapsed {
-	.top-nav {
-		grid-template-rows: 0fr;
-	}
-}
-
-// The grid row is what collapses, so the clipping lives here - not on the padded
-// controls, whose padding would keep the row from reaching zero.
-.top-nav__track {
-	min-height: 0;
-	overflow: hidden;
 }
 
 .top-nav__controls {

@@ -37,13 +37,17 @@ const ChordsPage = () => {
 
 	return (
 		<>
-			<Select
-				currentOption={filter}
-				label="Chord Type:"
-				list={CHORD_FILTER_LIST}
-				onClick={setFilter}
-				title="Chord Type"
-			/>
+			<div className="top-nav">
+				<div className="top-nav__controls">
+					<Select
+						currentOption={filter}
+						label="Chord Type:"
+						list={CHORD_FILTER_LIST}
+						onClick={setFilter}
+						title="Chord Type"
+					/>
+				</div>
+			</div>
 
 			<div style={gridStyle}>
 				{filteredChords.map((chord) => (

@@ -1,8 +1,7 @@
 // Fixed to the far left of the header, aligned with the left edge of the
-// centered content. 90px with the menu open, scaled to 50px (50 / 90) when it's
-// collapsed - transform: scale so the change animates (animating height stalls
-// in Chromium here). left: 50% keeps the splash's centering math simple;
-// @logo-rest-x then slides the resting logo out to the content's left edge.
+// centered content, always 90px tall. left: 50% keeps the splash's centering
+// math simple; @logo-rest-x then slides the resting logo out to the content's
+// left edge.
 //
 // The content is max-width 768px and centered, so its left edge sits at
 // max(0, (100vw - 768px) / 2) from the viewport edge - i.e. 384px left of centre
@@ -27,21 +26,6 @@
 	transform-origin: top center;
 	width: auto;
 	z-index: 4;
-}
-
-// Only animate the scale change on the home page, where the nav toggle collapses
-// and expands it. Elsewhere the logo just sits collapsed, so navigating to
-// another page snaps it into place instead of animating.
-body.route-home {
-	.logo {
-		transition: transform 0.2s ease;
-	}
-}
-
-body.nav-collapsed {
-	.logo {
-		transform: translateX(@logo-rest-x) scale(0.5556);
-	}
 }
 
 // One-time splash: fade in small in the middle of the viewport, swell up to the

@@ -9,7 +9,7 @@ const ChordCard = ({ src, title }: ChordCardTypes) => (
 
 const cardStyle: React.CSSProperties = {
 	alignItems: 'center',
-	backgroundColor: '#ffffff',
+	backgroundColor: '#999999',
 	borderRadius: 8,
 	display: 'flex',
 	flexDirection: 'column',

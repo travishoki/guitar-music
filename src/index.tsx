@@ -2,14 +2,13 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, useLocation } from 'react-router-dom';
 
 import Footer from './components/Footer/Footer';
 import Header from './components/common/Header/Header';
 import Main from './components/common/Main';
 import { ALL } from './const/filters';
 import { TITLE } from './const/sort';
-import useIsRootPath from './hooks/useIsRootPath';
 import TopNav from './routes/home/TopNav/TopNav';
 import './styles/index.less';
 
@@ -21,32 +20,27 @@ const App = () => {
 		() => sessionStorage.getItem('isGuitarMode') === 'true',
 	);
 	const [includesBarChord, setIncludesBarChord] = useState(true);
-	const [isNavOpen, setIsNavOpen] = useState(true);
 	const [genre, setGenre] = useState(ALL);
 	const [sortTerm, setSort] = useState(TITLE);
 	const [difficulty, setDifficulty] = useState(ALL);
 	// The difficulty filter modal (owned here so a song row's difficulty bar can
 	// open the same modal the nav's Difficulty control uses).
 	const [isDifficultyOpen, setIsDifficultyOpen] = useState(false);
-	const isRootPath = useIsRootPath();
+	// Pages that show the top control band (home + chords); other pages reserve
+	// header space for the (always full-size) logo instead.
+	const hasTopNav = ['/', '/chords'].includes(useLocation().pathname);
 
 	// Splash the logo up from the middle of the screen and fade the rest of the
-	// content in behind it - but only the first time the app mounts in a
-	// session, so reloads within the same tab skip it. The animation is built
-	// around the home page layout, so only run it when that's the page we land
-	// on. Add `?splash` to the URL to force it again (handy for testing).
+	// content in behind it - once per session, on whichever page is loaded first,
+	// so later navigations and same-tab reloads skip it. Add `?splash` to the URL
+	// to force it again (handy for testing).
 	const [isSplash] = useState(() => {
-		const onHomePage = location.pathname === '/';
 		const forceSplash = new URLSearchParams(location.search).has('splash');
 		const hasSplashed = sessionStorage.getItem('hasSplashed') === 'true';
 		sessionStorage.setItem('hasSplashed', 'true');
 
-		return onHomePage && (forceSplash || !hasSplashed);
+		return forceSplash || !hasSplashed;
 	});
-
-	const onToggleNav = () => {
-		setIsNavOpen(!isNavOpen);
-	};
 
 	const onToggleIsDarkMode = () => {
 		setIsdarkMode(!isdarkMode);
@@ -81,16 +75,11 @@ const App = () => {
 		sessionStorage.setItem('isGuitarMode', String(isGuitarMode));
 	}, [isGuitarMode]);
 
-	// useLayoutEffect (not useEffect) so the classes are applied before the first
-	// paint - otherwise a fresh non-home page paints the large logo, then shrinks
-	// it, which reads as a jump. `route-home` gates the logo's transition to the
-	// home page, so navigating to another page snaps the logo rather than
-	// animating it.
+	// useLayoutEffect (not useEffect) so the class is applied before the first
+	// paint, avoiding a flash of the wrong header height on a fresh page load.
 	useLayoutEffect(() => {
-		// Off the home page the menu is always closed, which also shrinks the logo.
-		document.body.classList.toggle('nav-collapsed', !isNavOpen || !isRootPath);
-		document.body.classList.toggle('route-home', isRootPath);
-	}, [isNavOpen, isRootPath]);
+		document.body.classList.toggle('nav-collapsed', !hasTopNav);
+	}, [hasTopNav]);
 
 	const topNav = (
 		<TopNav
@@ -116,12 +105,7 @@ const App = () => {
 			className={isSplash ? 'max-container is-splashing' : 'max-container'}
 			id="content"
 		>
-			<Header
-				isNavOpen={isNavOpen}
-				isSplash={isSplash}
-				onToggleNav={onToggleNav}
-				topNav={topNav}
-			/>
+			<Header isSplash={isSplash} topNav={topNav} />
 			<Main
 				currentDifficulty={difficulty}
 				currentGenre={genre}
