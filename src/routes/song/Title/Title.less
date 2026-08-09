@@ -1,13 +1,42 @@
+// The song title and artist, stacked and left-aligned in the sticky top band,
+// beside the logo (margin/min-height clear it, matching the controls' band).
+.song-header {
+	align-items: flex-start;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	justify-content: center;
+	margin-left: 110px;
+	min-height: 100px;
+	padding: 10px 20px 10px 0;
+	text-align: left;
+}
+
+.song-header__title {
+	font-size: 20px;
+	font-weight: bold;
+}
+
+.song-header__artist {
+	font-size: 14px;
+}
+
 body.dark-mode {
-	.body-color {
-		background: @gray-5;
+	.song-header {
 		color: @WHITE;
+	}
+
+	.song-header__artist {
+		color: @gray-2;
 	}
 }
 
 body.light-mode {
-	.body-color {
-		background: @WHITE;
+	.song-header {
 		color: @BLACK;
+	}
+
+	.song-header__artist {
+		color: @gray-3;
 	}
 }

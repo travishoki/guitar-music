@@ -26,9 +26,11 @@ const App = () => {
 	// The difficulty filter modal (owned here so a song row's difficulty bar can
 	// open the same modal the nav's Difficulty control uses).
 	const [isDifficultyOpen, setIsDifficultyOpen] = useState(false);
-	// Pages that show the top control band (home + chords); other pages reserve
-	// header space for the (always full-size) logo instead.
-	const hasTopNav = ['/', '/chords'].includes(useLocation().pathname);
+	// Pages with a sticky top band beside the logo (home + chords controls, song
+	// title/artist); other pages reserve header space for the logo instead.
+	const { pathname } = useLocation();
+	const hasTopNav =
+		['/', '/chords'].includes(pathname) || pathname.startsWith('/song/');
 
 	// Splash the logo up from the middle of the screen and fade the rest of the
 	// content in behind it - once per session, on whichever page is loaded first,
