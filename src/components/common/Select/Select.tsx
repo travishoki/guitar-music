@@ -39,11 +39,11 @@ const Select = ({
 		setOpen(false);
 	};
 
-	// When `colors` is supplied every option gets a left bar - coloured for the
-	// ones that have a colour, transparent otherwise - so the text stays aligned.
+	// Options that have a colour (e.g. the difficulty levels) get a colour-coded
+	// left bar; options without one (e.g. "All") get no bar at all.
 	const barStyle = (option: string): React.CSSProperties | undefined =>
-		colors
-			? { borderLeft: `6px solid ${colors[option] ?? 'transparent'}` }
+		colors?.[option]
+			? { borderLeft: `6px solid ${colors[option]}` }
 			: undefined;
 
 	return (
