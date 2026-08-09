@@ -5,8 +5,8 @@ import Modal from '../Modal/Modal';
 
 // A labelled selector rendered as a single button: the label sits above the
 // current value (a pill), and clicking anywhere on the control opens a modal with
-// the options stacked in a column. Pass `colors` (option -> colour) to show a
-// coloured dot beside each matching option (e.g. difficulty), or `icons`
+// the options stacked in a column. Pass `colors` (option -> colour) to give each
+// option a colour-coded left bar (like a song row's difficulty edge), or `icons`
 // (option -> node) to show an icon beside each (e.g. mode, theme).
 //
 // Open state is internal by default; pass `open` + `onOpenChange` to control it
@@ -35,18 +35,19 @@ const Select = ({
 		setOpen(false);
 	};
 
+	// When `colors` is supplied every option gets a left bar - coloured for the
+	// ones that have a colour, transparent otherwise - so the text stays aligned.
+	const barStyle = (option: string): React.CSSProperties | undefined =>
+		colors
+			? { borderLeft: `6px solid ${colors[option] ?? 'transparent'}` }
+			: undefined;
+
 	return (
 		<>
 			<button className="select" onClick={() => setOpen(true)} type="button">
 				<span className="select__label">{label}</span>
 
-				<span className="select__value control">
-					{colors?.[currentOption] && (
-						<span
-							className="select__dot"
-							style={{ backgroundColor: colors[currentOption] }}
-						/>
-					)}
+				<span className="select__value control" style={barStyle(currentOption)}>
 					{icons?.[currentOption] && (
 						<span className="select__icon">{icons[currentOption]}</span>
 					)}
@@ -62,13 +63,8 @@ const Select = ({
 								active={option === currentOption}
 								key={option}
 								onClick={() => handleSelect(option)}
+								style={barStyle(option)}
 							>
-								{colors?.[option] && (
-									<span
-										className="select__dot"
-										style={{ backgroundColor: colors[option] }}
-									/>
-								)}
 								{icons?.[option] && (
 									<span className="select__icon">{icons[option]}</span>
 								)}
