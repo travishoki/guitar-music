@@ -26,19 +26,33 @@ body.nav-collapsed {
 }
 
 .top-nav__controls {
-	align-content: flex-start;
+	align-items: center;
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	gap: 10px;
-	// Tall enough to clear the fixed logo (90px + its 5px top margin) even when
-	// the controls all fit on one shorter row, so the logo never overhangs the
-	// content below. Taller (wrapped) navs grow past this.
+	// Tall enough to clear the fixed logo (90px + its 5px top margin) beside the
+	// single row of controls, so the logo never overhangs the content below.
 	min-height: 100px;
-	// Left clears the logo, right clears the collapse button; both sit at the
-	// content edges, so the controls stay in the band between them.
-	padding: 10px 50px 10px 110px;
+	// One row that scrolls sideways when the controls don't all fit, rather than
+	// wrapping to several rows.
+	overflow-x: auto;
+	overflow-y: hidden;
+	// The logo clearance is a margin (not padding) so it sits outside the
+	// scrolling area: the row's left edge starts past the logo and clips there, so
+	// controls never slide underneath it. Right padding clears the collapse button.
+	margin-left: 110px;
+	padding: 10px 50px 10px 0;
+	// Touch drags scroll the row sideways; vertical swipes still scroll the page.
+	// The scrollbar is hidden so the row stays clean.
+	scrollbar-width: none;
+	touch-action: pan-x;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
 
 	.select {
+		align-self: center;
 		flex-shrink: 0;
 	}
 }

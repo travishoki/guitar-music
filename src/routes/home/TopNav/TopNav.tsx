@@ -55,7 +55,9 @@ const TopNav = ({
 		if (!controls) return;
 
 		const height = controls.offsetHeight;
-		if (height === lastHeightRef.current) return;
+		// An open nav is never 0 tall (min-height clears the logo); ignore a
+		// transient 0 measurement so it can't clobber a good value.
+		if (!height || height === lastHeightRef.current) return;
 
 		lastHeightRef.current = height;
 		document.documentElement.style.setProperty('--nav-height', `${height}px`);
@@ -81,6 +83,8 @@ const TopNav = ({
 				<div className="top-nav__controls" ref={controlsRef}>
 					<Sort currentOption={currentSort} onClick={onSort} />
 
+					<Genre currentOption={currentGenre} onClick={onGenre} />
+
 					<BooleanSelect
 						icons={MODE_ICONS}
 						label="Mode:"
@@ -91,15 +95,14 @@ const TopNav = ({
 						value={isGuitarMode}
 					/>
 
-					<BooleanSelect
-						icons={THEME_ICONS}
-						label="Theme:"
-						offOption="Light Mode"
-						onOption="Dark Mode"
-						onToggle={onToggleIsDarkMode}
-						title="Theme"
-						value={isdarkMode}
-					/>
+					{isGuitarMode && (
+						<Difficulty
+							currentOption={currentDifficulty}
+							onClick={onDifficulty}
+							onOpenChange={onDifficultyOpenChange}
+							open={isDifficultyOpen}
+						/>
+					)}
 
 					{isGuitarMode && (
 						<BooleanSelect
@@ -112,16 +115,15 @@ const TopNav = ({
 						/>
 					)}
 
-					{isGuitarMode && (
-						<Difficulty
-							currentOption={currentDifficulty}
-							onClick={onDifficulty}
-							onOpenChange={onDifficultyOpenChange}
-							open={isDifficultyOpen}
-						/>
-					)}
-
-					<Genre currentOption={currentGenre} onClick={onGenre} />
+					<BooleanSelect
+						icons={THEME_ICONS}
+						label="Theme:"
+						offOption="Light Mode"
+						onOption="Dark Mode"
+						onToggle={onToggleIsDarkMode}
+						title="Theme"
+						value={isdarkMode}
+					/>
 				</div>
 			</div>
 		</div>
