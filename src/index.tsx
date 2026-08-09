@@ -35,8 +35,10 @@ const App = () => {
 	// Splash the logo up from the middle of the screen and fade the rest of the
 	// content in behind it - once per session, on whichever page is loaded first,
 	// so later navigations and same-tab reloads skip it. Add `?splash` to the URL
-	// to force it again (handy for testing).
-	const [isSplash] = useState(() => {
+	// to force it again (handy for testing). Cleared when the fade finishes (see
+	// onAnimationEnd) so the one-shot fade can't re-apply to controls that remount
+	// later - e.g. leaving and returning to the home page.
+	const [isSplash, setIsSplash] = useState(() => {
 		const forceSplash = new URLSearchParams(location.search).has('splash');
 		const hasSplashed = sessionStorage.getItem('hasSplashed') === 'true';
 		sessionStorage.setItem('hasSplashed', 'true');
@@ -106,6 +108,11 @@ const App = () => {
 		<div
 			className={isSplash ? 'max-container is-splashing' : 'max-container'}
 			id="content"
+			onAnimationEnd={(event) => {
+				// Once the splash content fade-in ends, drop is-splashing so the
+				// one-shot fade never re-applies to elements that remount later.
+				if (event.animationName === 'content-fade-in') setIsSplash(false);
+			}}
 		>
 			<Header isSplash={isSplash} topNav={topNav} />
 			<Main
