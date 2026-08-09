@@ -48,6 +48,18 @@
 	}
 }
 
+// Boolean (two-option) menus lay their buttons out side by side, sharing the
+// width evenly, instead of stacking.
+.modal-options--inline {
+	flex-direction: row;
+
+	.control {
+		flex: 1;
+		text-align: center;
+		width: auto;
+	}
+}
+
 body.dark-mode .modal-panel {
 	background: @gray-5;
 	color: @WHITE;

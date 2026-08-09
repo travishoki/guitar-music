@@ -25,6 +25,10 @@ const Select = ({
 	const [internalOpen, setInternalOpen] = useState(false);
 	const isOpen = open ?? internalOpen;
 
+	// A two-option menu (e.g. on/off, title/artist) reads better as two buttons
+	// side by side rather than stacked.
+	const inlineOptions = list.length === 2;
+
 	const setOpen = (next: boolean) => {
 		onOpenChange?.(next);
 		if (open === undefined) setInternalOpen(next);
@@ -57,7 +61,13 @@ const Select = ({
 
 			{isOpen && (
 				<Modal onClose={() => setOpen(false)} title={title}>
-					<div className="modal-options">
+					<div
+						className={
+							inlineOptions
+								? 'modal-options modal-options--inline'
+								: 'modal-options'
+						}
+					>
 						{list.map((option) => (
 							<Control
 								active={option === currentOption}
