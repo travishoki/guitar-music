@@ -1,33 +1,24 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { DIFFICULTY, DIFFICULTY_COLORS } from '../../../const/difficulty';
-import DifficultyLegendModal from '../DifficultyLegendModal/DifficultyLegendModal';
 
 // A colour-coded bar down the left edge of a song row standing in for the
 // difficulty label (see DIFFICULTY_COLORS - cool to hot). It's absolutely
-// positioned, so the row it sits in must be position: relative. Clicking it
-// opens the colour legend; the name rides along as a hover tooltip / a11y label.
-const DifficultyBar = ({ difficulty }: DifficultyBarTypes) => {
-	const [isLegendOpen, setIsLegendOpen] = useState(false);
-
-	return (
-		<>
-			<button
-				aria-label={difficulty}
-				onClick={() => setIsLegendOpen(true)}
-				style={{
-					...barStyle,
-					backgroundColor: DIFFICULTY_COLORS[difficulty],
-				}}
-				title={difficulty}
-				type="button"
-			/>
-			{isLegendOpen && (
-				<DifficultyLegendModal onClose={() => setIsLegendOpen(false)} />
-			)}
-		</>
-	);
-};
+// positioned, so the row it sits in must be position: relative. Clicking it opens
+// the difficulty filter modal so you can filter from here; the name rides along
+// as a hover tooltip / a11y label.
+const DifficultyBar = ({ difficulty, onClick }: DifficultyBarTypes) => (
+	<button
+		aria-label={`Filter by difficulty (this song: ${difficulty})`}
+		onClick={onClick}
+		style={{
+			...barStyle,
+			backgroundColor: DIFFICULTY_COLORS[difficulty],
+		}}
+		title={difficulty}
+		type="button"
+	/>
+);
 
 const barStyle: React.CSSProperties = {
 	border: 'none',
@@ -43,6 +34,7 @@ const barStyle: React.CSSProperties = {
 
 type DifficultyBarTypes = {
 	difficulty: DIFFICULTY;
+	onClick: () => void;
 };
 
 export default DifficultyBar;

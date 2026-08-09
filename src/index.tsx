@@ -2,7 +2,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 
 import { createRoot } from 'react-dom/client';
-import { Toaster } from 'react-hot-toast';
 import { BrowserRouter } from 'react-router-dom';
 
 import Footer from './components/Footer/Footer';
@@ -26,6 +25,9 @@ const App = () => {
 	const [genre, setGenre] = useState(ALL);
 	const [sortTerm, setSort] = useState(TITLE);
 	const [difficulty, setDifficulty] = useState(ALL);
+	// The difficulty filter modal (owned here so a song row's difficulty bar can
+	// open the same modal the nav's Difficulty control uses).
+	const [isDifficultyOpen, setIsDifficultyOpen] = useState(false);
 	const isRootPath = useIsRootPath();
 
 	// Splash the logo up from the middle of the screen and fade the rest of the
@@ -96,9 +98,11 @@ const App = () => {
 			currentGenre={genre}
 			currentSort={sortTerm}
 			includesBarChord={includesBarChord}
+			isDifficultyOpen={isDifficultyOpen}
 			isGuitarMode={isGuitarMode}
 			isdarkMode={isdarkMode}
 			onDifficulty={setDifficulty}
+			onDifficultyOpenChange={setIsDifficultyOpen}
 			onGenre={setGenre}
 			onSort={handleSort}
 			onToggleIncludesBarChord={onToggleIncludesBarChord}
@@ -124,12 +128,9 @@ const App = () => {
 				currentSortTerm={sortTerm}
 				includesBarChord={includesBarChord}
 				isGuitarMode={isGuitarMode}
+				onOpenDifficultyFilter={() => setIsDifficultyOpen(true)}
 			/>
 			<Footer isGuitarMode={isGuitarMode} />
-			<Toaster
-				containerStyle={{ top: 'calc(var(--header-height) + 10px)' }}
-				position="top-center"
-			/>
 		</div>
 	);
 };

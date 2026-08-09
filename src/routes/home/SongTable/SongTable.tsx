@@ -14,6 +14,7 @@ const SongTable = ({
 	currentSortTerm,
 	includesBarChord,
 	isGuitarMode,
+	onOpenDifficultyFilter,
 }: SongTableTypes) => {
 	let letter: string | null = null;
 
@@ -58,7 +59,11 @@ const SongTable = ({
 								{letter}
 							</div>
 						)}
-						<SongRow isGuitarMode={isGuitarMode} song={song} />
+						<SongRow
+							isGuitarMode={isGuitarMode}
+							onOpenDifficultyFilter={onOpenDifficultyFilter}
+							song={song}
+						/>
 					</Fragment>
 				);
 			})}
@@ -72,6 +77,7 @@ type SongTableTypes = {
 	currentSortTerm: string;
 	includesBarChord: boolean;
 	isGuitarMode: boolean;
+	onOpenDifficultyFilter: () => void;
 };
 
 const letterHeaderStyle: React.CSSProperties = {

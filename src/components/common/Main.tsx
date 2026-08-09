@@ -13,6 +13,7 @@ const Main = ({
 	currentSortTerm,
 	includesBarChord,
 	isGuitarMode,
+	onOpenDifficultyFilter,
 }: MainTypes) => (
 	<main>
 		<Routes>
@@ -24,6 +25,7 @@ const Main = ({
 						currentSortTerm={currentSortTerm}
 						includesBarChord={includesBarChord}
 						isGuitarMode={isGuitarMode}
+						onOpenDifficultyFilter={onOpenDifficultyFilter}
 					/>
 				}
 				path="/"
@@ -41,6 +43,7 @@ type MainTypes = {
 	currentSortTerm: string;
 	includesBarChord: boolean;
 	isGuitarMode: boolean;
+	onOpenDifficultyFilter: () => void;
 };
 
 export default Main;

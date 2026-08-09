@@ -6,13 +6,20 @@ import {
 	DIFFICULTY_FILTER_LIST,
 } from '../../../const/difficulty';
 
-const Difficulty = ({ currentOption, onClick }: DifficultyTypes) => (
+const Difficulty = ({
+	currentOption,
+	onClick,
+	onOpenChange,
+	open,
+}: DifficultyTypes) => (
 	<Select
 		colors={DIFFICULTY_COLORS}
 		currentOption={currentOption}
 		label="Difficulty:"
 		list={DIFFICULTY_FILTER_LIST}
 		onClick={onClick}
+		onOpenChange={onOpenChange}
+		open={open}
 		title="Difficulty"
 	/>
 );
@@ -20,6 +27,8 @@ const Difficulty = ({ currentOption, onClick }: DifficultyTypes) => (
 type DifficultyTypes = {
 	currentOption: string;
 	onClick: (option: string) => void;
+	onOpenChange: (open: boolean) => void;
+	open: boolean;
 };
 
 export default Difficulty;

@@ -36,9 +36,11 @@ const TopNav = ({
 	currentGenre,
 	currentSort,
 	includesBarChord,
+	isDifficultyOpen,
 	isGuitarMode,
 	isdarkMode,
 	onDifficulty,
+	onDifficultyOpenChange,
 	onGenre,
 	onSort,
 	onToggleIncludesBarChord,
@@ -114,6 +116,8 @@ const TopNav = ({
 						<Difficulty
 							currentOption={currentDifficulty}
 							onClick={onDifficulty}
+							onOpenChange={onDifficultyOpenChange}
+							open={isDifficultyOpen}
 						/>
 					)}
 
@@ -129,9 +133,11 @@ type TopNavTypes = {
 	currentGenre: string;
 	currentSort: string;
 	includesBarChord: boolean;
+	isDifficultyOpen: boolean;
 	isGuitarMode: boolean;
 	isdarkMode: boolean;
 	onDifficulty: (option: string) => void;
+	onDifficultyOpenChange: (open: boolean) => void;
 	onGenre: (option: string) => void;
 	onSort: (option: string) => void;
 	onToggleIncludesBarChord: () => void;

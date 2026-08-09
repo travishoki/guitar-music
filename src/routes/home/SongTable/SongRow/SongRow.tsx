@@ -6,12 +6,21 @@ import DifficultyBar from '../../../../components/common/DifficultyBar/Difficult
 import GuitarTabLink from '../../../../components/common/GuitarTabLink';
 import { SongType } from '../../../../types';
 
-const SongRow = ({ isGuitarMode, song }: SongRowTypes) => (
+const SongRow = ({
+	isGuitarMode,
+	onOpenDifficultyFilter,
+	song,
+}: SongRowTypes) => (
 	<div
 		className="bottom-border"
 		style={{ ...rowStyle, paddingLeft: isGuitarMode ? 25 : 10 }}
 	>
-		{isGuitarMode && <DifficultyBar difficulty={song.difficulty} />}
+		{isGuitarMode && (
+			<DifficultyBar
+				difficulty={song.difficulty}
+				onClick={onOpenDifficultyFilter}
+			/>
+		)}
 
 		<div style={firstColumnStyle}>
 			<SongHeading isGuitarMode={isGuitarMode} song={song} />
@@ -41,6 +50,7 @@ const SongRow = ({ isGuitarMode, song }: SongRowTypes) => (
 
 type SongRowTypes = {
 	isGuitarMode: boolean;
+	onOpenDifficultyFilter: () => void;
 	song: SongType;
 };
 

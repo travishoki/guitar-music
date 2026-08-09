@@ -6,6 +6,13 @@
 	transition: fill 0.15s ease;
 }
 
+// In light mode the song-row logo reads as a softer grey instead of solid black.
+// The footer's copy keeps its own (white) colour via a more specific rule, and
+// the hover colour below still wins over this.
+body.light-mode .svg-ultimate-guitar {
+	fill: @gray-3;
+}
+
 .svg-ultimate-guitar:hover,
 .tabs-button:hover .svg-ultimate-guitar,
 .guitar-tab-link:hover .svg-ultimate-guitar {

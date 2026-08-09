@@ -12,6 +12,7 @@ const HomePage = ({
 	currentSortTerm,
 	includesBarChord,
 	isGuitarMode,
+	onOpenDifficultyFilter,
 }: HomePageTypes) => {
 	useLayoutEffect(() => {
 		window.scrollTo(0, savedScrollY);
@@ -32,6 +33,7 @@ const HomePage = ({
 			currentSortTerm={currentSortTerm}
 			includesBarChord={includesBarChord}
 			isGuitarMode={isGuitarMode}
+			onOpenDifficultyFilter={onOpenDifficultyFilter}
 		/>
 	);
 };
@@ -42,6 +44,7 @@ type HomePageTypes = {
 	currentSortTerm: string;
 	includesBarChord: boolean;
 	isGuitarMode: boolean;
+	onOpenDifficultyFilter: () => void;
 };
 
 export default HomePage;
