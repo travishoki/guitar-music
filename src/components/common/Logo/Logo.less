@@ -1,7 +1,10 @@
-// Fixed to the far left of the header, aligned with the left edge of the
-// centered content, always 90px tall. left: 50% keeps the splash's centering
-// math simple; @logo-rest-x then slides the resting logo out to the content's
-// left edge.
+// Top-left, aligned with the left edge of the centered content, always 90px
+// tall. Positioned absolute inside the sticky header: the header pins it while
+// scrolling, yet on overscroll it rubber-band-bounces with the page (the sticky
+// header sits at its natural spot there) instead of tearing away like fixed
+// would. left: 50% is 50% of the header - the centered content width - so the
+// splash centering math still lands at the viewport centre; @logo-rest-x then
+// slides the resting logo out to the content's left edge.
 //
 // The content is max-width 768px and centered, so its left edge sits at
 // max(0, (100vw - 768px) / 2) from the viewport edge - i.e. 384px left of centre
@@ -20,7 +23,7 @@
 	height: 90px;
 	left: 50%;
 	margin-top: 5px;
-	position: fixed;
+	position: absolute;
 	top: 0;
 	transform: translateX(@logo-rest-x);
 	transform-origin: top center;
@@ -29,14 +32,12 @@
 }
 
 // One-time splash: fade in small in the middle of the viewport, swell up to the
-// held size, hold there, then settle into place at the top. Runs once per
-// session (see Logo.tsx). transform-origin is top center, so translateY drops
-// the logo's top toward the middle and scale grows it about that point. All
-// timing comes from splash.less so the logo and the content fade-in stay in
-// sync.
+// held size, hold there, then settle into place at the top. Runs once per session
+// (see Logo.tsx). transform-origin is top center, so translateY drops the logo's
+// top toward the middle and scale grows it about that point. All timing comes
+// from splash.less so the logo and the content fade-in stay in sync.
 // No fill-mode: the animation ends on its 100% keyframe, which matches the base
-// .logo transform, so it reverts cleanly and stops overriding the collapsed
-// (small) logo transform once you navigate off the home page.
+// .logo transform, so it reverts cleanly afterward.
 .logo--splash {
 	animation: logo-splash @splash-total cubic-bezier(0.16, 1, 0.3, 1);
 }

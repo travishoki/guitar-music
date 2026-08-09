@@ -9,9 +9,9 @@ const Header = ({ isSplash, topNav }: HeaderTypes) => {
 
 	return (
 		<>
-			<Logo isSplash={isSplash} />
-
-			<header />
+			<header>
+				<Logo isSplash={isSplash} />
+			</header>
 
 			{isRootPath && topNav}
 		</>
