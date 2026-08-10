@@ -1,6 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import CopyPlugin from 'copy-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
 
@@ -38,6 +39,11 @@ export default {
 			// template through verbatim instead of injecting a second tag.
 			inject: false,
 			template: './src/index.html',
+		}),
+		// Copy static files (e.g. the Open Graph image) to the dist root so
+		// they keep a stable, un-hashed URL for social scrapers.
+		new CopyPlugin({
+			patterns: [{ from: 'public', to: '.' }],
 		}),
 	],
 	resolve: {

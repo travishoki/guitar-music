@@ -1,6 +1,7 @@
 import webpack from 'webpack';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import CopyPlugin from 'copy-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -29,6 +30,11 @@ export default {
 		new HtmlWebpackPlugin({
 			template: '/src/index.html',
 			favicon: './src/images/favicon.png',
+		}),
+		// Serve static files (e.g. the Open Graph image) from the root, mirroring
+		// the production build so /guitar-og.jpg resolves in dev too.
+		new CopyPlugin({
+			patterns: [{ from: 'public', to: '.' }],
 		}),
 	],
 	resolve: {
