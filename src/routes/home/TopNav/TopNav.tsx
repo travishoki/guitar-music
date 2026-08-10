@@ -1,5 +1,11 @@
 /* global document, window */
-import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import React, {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from 'react';
 
 import SvgGuitar from '~svg/SvgGuitar';
 import SvgMic from '~svg/SvgMic';
@@ -10,6 +16,7 @@ import BooleanSelect from '../../../components/common/BooleanSelect/BooleanSelec
 import Difficulty from '../Difficulty/Difficulty';
 import Genre from '../Genre/Genre';
 import Sort from '../Sort/Sort';
+import ScrollHint from './ScrollHint/ScrollHint';
 
 const MODE_ICONS = {
 	Guitar: <SvgGuitar />,
@@ -49,6 +56,9 @@ const TopNav = ({
 }: TopNavTypes) => {
 	const controlsRef = useRef<HTMLDivElement>(null);
 	const lastHeightRef = useRef(-1);
+	// Whether the controls row overflows its width - drives the "Scroll for more"
+	// hint so it only shows when there are actually more controls off-screen.
+	const [isScrollable, setIsScrollable] = useState(false);
 
 	const measureNavHeight = useCallback(() => {
 		const controls = controlsRef.current;
@@ -63,19 +73,33 @@ const TopNav = ({
 		document.documentElement.style.setProperty('--nav-height', `${height}px`);
 	}, []);
 
+	// The single row of controls scrolls sideways when they don't all fit.
+	const measureOverflow = useCallback(() => {
+		const controls = controlsRef.current;
+		if (!controls) return;
+
+		setIsScrollable(controls.scrollWidth > controls.clientWidth + 1);
+	}, []);
+
 	// Re-measure after every render (mode toggle, label changes) and on resize.
 	// The guard means --nav-height only changes when the height actually does, so
 	// it stays put through a collapse and never suppresses that transition.
 	useLayoutEffect(() => {
 		measureNavHeight();
+		measureOverflow();
 	});
 
 	useEffect(() => {
-		window.addEventListener('resize', measureNavHeight);
-		document.fonts?.ready.then(measureNavHeight);
+		const onResize = () => {
+			measureNavHeight();
+			measureOverflow();
+		};
 
-		return () => window.removeEventListener('resize', measureNavHeight);
-	}, [measureNavHeight]);
+		window.addEventListener('resize', onResize);
+		document.fonts?.ready.then(onResize);
+
+		return () => window.removeEventListener('resize', onResize);
+	}, [measureNavHeight, measureOverflow]);
 
 	return (
 		<div className="top-nav">
@@ -125,6 +149,8 @@ const TopNav = ({
 						value={isdarkMode}
 					/>
 				</div>
+
+				<ScrollHint visible={isScrollable} />
 			</div>
 		</div>
 	);

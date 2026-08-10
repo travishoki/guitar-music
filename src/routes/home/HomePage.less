@@ -8,14 +8,21 @@
 	z-index: 2;
 }
 
+// Positioning context for the ScrollHint, which sits under the controls.
+.top-nav__track {
+	position: relative;
+}
+
 .top-nav__controls {
 	align-items: center;
 	display: flex;
 	flex-wrap: nowrap;
 	gap: 10px;
 	// Tall enough to clear the fixed logo (90px + its 5px top margin) beside the
-	// single row of controls, so the logo never overhangs the content below.
-	min-height: 100px;
+	// single row of controls, so the logo never overhangs the content below. The
+	// extra height over 100px (matched by the bottom padding, so the chips stay
+	// put) is the breathing room above the "Scroll for more" hint below them.
+	min-height: 108px;
 	// One row that scrolls sideways when the controls don't all fit, rather than
 	// wrapping to several rows.
 	overflow-x: auto;
@@ -24,7 +31,7 @@
 	// scrolling area: the row's left edge starts past the logo and clips there, so
 	// controls never slide underneath it. Right padding clears the collapse button.
 	margin-left: 110px;
-	padding: 10px 50px 10px 0;
+	padding: 10px 50px 18px 0;
 	// Touch drags scroll the row sideways; vertical swipes still scroll the page.
 	// The scrollbar is hidden so the row stays clean.
 	scrollbar-width: none;

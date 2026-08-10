@@ -1,0 +1,55 @@
+// A subtle "Scroll for more" line under the control chips, with a small arrow on
+// each side of the text. Sits in the lower part of the nav band (absolutely
+// positioned within .top-nav__track, so it doesn't add to the measured
+// --nav-height), and starts where the controls do so it centers under them, not
+// under the fixed logo.
+.scroll-hint {
+	align-items: center;
+	bottom: 6px;
+	display: flex;
+	font-size: 11px;
+	gap: 5px;
+	justify-content: center;
+	left: 110px;
+	opacity: 0;
+	pointer-events: none;
+	position: absolute;
+	right: 0;
+	transition: opacity 0.2s ease;
+
+	&.is-visible {
+		opacity: 1;
+	}
+
+	svg {
+		height: 12px;
+		width: 12px;
+	}
+
+	// The arrow points right by default; flip the leading one so the two point
+	// outward on either side of the text.
+	svg:first-child {
+		transform: rotate(180deg);
+	}
+}
+
+body.dark-mode {
+	// Soft off-white text, with arrows to match (svg fill defaults to white).
+	.scroll-hint {
+		color: @gray-1;
+
+		svg {
+			fill: @gray-1;
+		}
+	}
+}
+
+body.light-mode {
+	.scroll-hint {
+		color: @gray-3;
+
+		svg {
+			fill: @gray-3;
+		}
+	}
+}
