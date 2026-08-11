@@ -31,6 +31,14 @@ export const SongList: SongType[] = [
 	{
 		title: 'American Pie',
 		artist: 'Don McLean',
+		chords: [
+			CHORD.G,
+			CHORD.D_OVER_F_SHARP,
+			CHORD.E_MINOR,
+			CHORD.A_MINOR,
+			CHORD.C,
+			CHORD.D,
+		],
 		decade: DECADES.SEVENTIES,
 		difficulty: DIFFICULTY.INTERMEDIATE,
 		genres: [GENRES.FOLK, GENRES.ROCK],
