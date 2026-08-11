@@ -14,7 +14,7 @@ export type SongType = {
 	artist: string;
 	barChords?: boolean;
 	capo?: string;
-	chords?: CHORD[];
+	chords: CHORD[];
 	decade?: string;
 	difficulty: DIFFICULTY;
 	genres: string[];

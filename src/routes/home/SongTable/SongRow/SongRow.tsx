@@ -40,7 +40,7 @@ const SongRow = ({
 							{song.barChords && <Chip title="Bar Chords" />}
 						</div>
 					)}
-					{song.chords && song.chords.length > 0 && (
+					{song.chords.length > 0 && (
 						<ChordChips
 							artist={song.artist}
 							chords={song.chords}
