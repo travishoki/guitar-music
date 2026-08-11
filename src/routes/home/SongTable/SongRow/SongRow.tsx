@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Link } from 'react-router-dom';
 
+import ChordChips from './ChordChips/ChordChips';
 import SongHeading from './SongHeading';
 import { fixUrlTitle } from './helpers';
 import Chip from '../../../../components/common/Chip/Chip';
@@ -38,6 +39,13 @@ const SongRow = ({
 							{song.capo && <Chip title={song.capo} />}
 							{song.barChords && <Chip title="Bar Chords" />}
 						</div>
+					)}
+					{song.chords && song.chords.length > 0 && (
+						<ChordChips
+							artist={song.artist}
+							chords={song.chords}
+							title={song.title}
+						/>
 					)}
 				</>
 			)}

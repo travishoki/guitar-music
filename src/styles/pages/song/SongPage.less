@@ -11,10 +11,21 @@
 		margin-top: 10px;
 	}
 
+	// Small screens: lyrics simply sit left-aligned within the page padding.
 	.lyrics {
 		font-size: 16px;
 		line-height: 22px;
-		margin: 0 auto;
+		margin: 0;
 		max-width: 400px;
+	}
+
+	// Tablet and up: start the lyrics in line with the song title. The title band
+	// clears the fixed logo with margin-left: 110px; the page-content already
+	// contributes its 20px left padding, so 90px more lands the lyrics' left edge
+	// at the same 110px offset.
+	@media (min-width: 601px) {
+		.lyrics {
+			margin-left: 90px;
+		}
 	}
 }
