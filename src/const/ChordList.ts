@@ -17,6 +17,7 @@ import C7 from '../images/chords/C7.png';
 import CoverE from '../images/chords/C:E.png';
 import Cadd9 from '../images/chords/Cadd9.png';
 import Cm from '../images/chords/Cm.png';
+import Cmaj7 from '../images/chords/Cmaj7.png';
 import D from '../images/chords/D.png';
 import D4 from '../images/chords/D4.png';
 import Dsixnine from '../images/chords/D6:9.png';
@@ -65,6 +66,7 @@ export const ChordList: ChordType[] = [
 	{ flat: false, major: true, sharp: false, title: 'C7', url: C7 },
 	{ flat: false, major: true, sharp: false, title: 'C/E', url: CoverE },
 	{ flat: false, major: true, sharp: false, title: 'Cadd9', url: Cadd9 },
+	{ flat: false, major: true, sharp: false, title: 'Cmaj7', url: Cmaj7 },
 	{ flat: false, major: false, sharp: false, title: 'Cm', url: Cm },
 	{ flat: false, major: false, sharp: true, title: 'C#m', url: CSharpm },
 	{ flat: false, major: true, sharp: false, title: 'D', url: D },

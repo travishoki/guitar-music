@@ -54,8 +54,10 @@ import OverTheRainbow from './OverTheRainbow';
 // - P -
 import PuffTheMagicDragon from './PuffTheMagicDragon';
 // - R -
+import RainbowConnection from './RainbowConnection';
 import RightHereWaiting from './RightHereWaiting';
 // - S -
+import SesameStreetIDontWantToLiveOnTheMoon from './SesameStreetIDontWantToLiveOnTheMoon';
 import ShellBeComingRoundTheMountain from './ShellBeComingRoundTheMountain';
 import SittinOnTheDockOfTheBay from './SittinOnTheDockOfTheBay';
 import StandByMe from './StandByMe';
@@ -135,8 +137,10 @@ export default {
 	// - P -
 	PuffTheMagicDragon,
 	// - R -
+	RainbowConnection,
 	RightHereWaiting,
 	// - S -
+	SesameStreetIDontWantToLiveOnTheMoon,
 	ShellBeComingRoundTheMountain,
 	SittinOnTheDockOfTheBay,
 	StandByMe,
